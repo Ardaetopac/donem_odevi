@@ -1,0 +1,113 @@
+/* GTA IV Tanıtım Sitesi - Ortak Stil Dosyası */
+:root {
+  --asfalt: #1c1f22;
+  --beton: #2b3036;
+  --sis: #8d96a0;
+  --kagit: #e9e6df;
+  --taksi: #f2b705;
+  --kan: #c0392b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--asfalt);
+  color: var(--kagit);
+  line-height: 1.7;
+}
+a { color: var(--taksi); }
+img { max-width: 100%; display: block; }
+
+/* ---------- Menü ---------- */
+header {
+  background: #111315;
+  border-bottom: 4px solid var(--taksi);
+  position: sticky; top: 0; z-index: 10;
+}
+nav {
+  max-width: 1100px; margin: auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap;
+}
+.logo {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 1.8rem; letter-spacing: 1px;
+  color: var(--kagit); text-decoration: none; padding: 12px 0;
+}
+.logo span { color: var(--taksi); }
+nav ul { list-style: none; display: flex; gap: 6px; }
+nav ul a {
+  display: block; padding: 18px 16px;
+  color: var(--kagit); text-decoration: none; font-weight: 600;
+}
+nav ul a:hover, nav ul a.aktif { background: var(--taksi); color: #111; }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible { outline: 3px solid var(--taksi); outline-offset: 2px; }
+
+/* ---------- Genel düzen ---------- */
+main { max-width: 1100px; margin: auto; padding: 50px 20px; }
+h1, h2, h3 { font-family: Impact, "Arial Black", sans-serif; letter-spacing: 1px; font-weight: normal; }
+h2 { font-size: 2.2rem; margin-bottom: 20px; border-left: 8px solid var(--taksi); padding-left: 14px; }
+h3 { font-size: 1.4rem; color: var(--taksi); margin-bottom: 8px; }
+section { margin-bottom: 60px; }
+p { max-width: 70ch; margin-bottom: 14px; }
+
+/* ---------- Ana sayfa kahraman alanı ---------- */
+.hero {
+  background:
+    linear-gradient(180deg, rgba(17,19,21,.2), var(--asfalt)),
+    repeating-linear-gradient(90deg, #2b3036 0 40px, #252a2f 40px 80px);
+  text-align: center; padding: 110px 20px 90px;
+}
+.hero h1 { font-size: clamp(4rem, 14vw, 9rem); line-height: 1; color: var(--kagit); text-shadow: 6px 6px 0 #000; }
+.hero h1 span { color: var(--taksi); }
+.hero p { margin: 18px auto 30px; color: var(--sis); font-size: 1.15rem; }
+.buton {
+  display: inline-block; background: var(--taksi); color: #111;
+  padding: 14px 32px; font-weight: 700; text-decoration: none;
+  border: none; cursor: pointer; font-size: 1rem;
+}
+.buton:hover { background: var(--kagit); }
+
+/* ---------- Kartlar ve tablo ---------- */
+.kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.kart { background: var(--beton); padding: 24px; border-top: 4px solid var(--taksi); }
+.kart.kirmizi { border-top-color: var(--kan); }
+.kart img { height: 220px; width: 100%; object-fit: cover; background: #111; margin-bottom: 14px; }
+.kart small { color: var(--sis); }
+
+table { width: 100%; border-collapse: collapse; background: var(--beton); }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #3d444b; }
+th { width: 35%; color: var(--taksi); }
+
+blockquote {
+  background: var(--beton); border-left: 8px solid var(--kan);
+  padding: 20px 24px; font-style: italic; margin-bottom: 20px;
+}
+blockquote cite { display: block; margin-top: 8px; color: var(--sis); font-style: normal; }
+
+/* ---------- Form ---------- */
+form { background: var(--beton); padding: 30px; max-width: 640px; }
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+input, select, textarea {
+  width: 100%; padding: 12px; background: var(--asfalt);
+  color: var(--kagit); border: 2px solid #3d444b; font: inherit;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--taksi); }
+textarea { min-height: 130px; resize: vertical; }
+fieldset { border: 2px solid #3d444b; padding: 10px 16px; margin-top: 16px; }
+legend { padding: 0 8px; font-weight: 600; }
+fieldset label { display: inline-block; margin: 6px 18px 6px 0; font-weight: normal; }
+fieldset input { width: auto; margin-right: 6px; }
+form .buton { margin-top: 22px; }
+
+/* ---------- Alt bilgi ---------- */
+footer { background: #111315; border-top: 4px solid var(--taksi); text-align: center; padding: 26px 20px; color: var(--sis); }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 640px) {
+  nav { justify-content: center; }
+  nav ul a { padding: 12px 10px; }
+  .hero { padding: 70px 16px 60px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
